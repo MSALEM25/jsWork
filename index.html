@@ -15,11 +15,31 @@
 <body>
 
 <div class="container mt-4">
-  <h1 class="text-center mb-4">Batman Movies</h1>
+  <h1 class="text-center mb-4">Movie App</h1>
 
+  <!-- Search Bar -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-8">
+      <div class="input-group">
+        <input
+          type="text"
+          id="searchInput"
+          class="form-control"
+          placeholder="Search for a movie..."
+        >
+        <button
+          class="btn btn-primary"
+          id="searchBtn"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Movies -->
   <div id="movie-container" class="row g-3"></div>
 </div>
-
 
 <script src="script.js"></script>
 
