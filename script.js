@@ -1,5 +1,5 @@
-async function getData(search = "batman") {
-    const apiUrl = `https://www.omdbapi.com/?s=${encodeURIComponent(search)}&apikey=8f8f8a41`;
+async function getData() {
+    const apiUrl = "https://www.omdbapi.com/?s=batman&apikey=8f8f8a41";
 
     try {
         const response = await fetch(apiUrl);
@@ -11,16 +11,8 @@ async function getData(search = "batman") {
         const data = await response.json();
 
         const container = document.getElementById("movie-container");
-        container.innerHTML = "";
 
-        if (data.Response === "False") {
-            container.innerHTML = `
-                <div class="col-12 text-center">
-                    <h3>${data.Error}</h3>
-                </div>
-            `;
-            return;
-        }
+        container.innerHTML = "";
 
         data.Search.forEach(movie => {
             container.innerHTML += `
@@ -41,25 +33,4 @@ async function getData(search = "batman") {
     }
 }
 
-// Load Batman movies by default
 getData();
-
-// Search button
-document.getElementById("searchBtn").addEventListener("click", () => {
-    const searchText = document.getElementById("searchInput").value.trim();
-
-    if (searchText) {
-        getData(searchText);
-    }
-});
-
-// Search when Enter is pressed
-document.getElementById("searchInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-        const searchText = e.target.value.trim();
-
-        if (searchText) {
-            getData(searchText);
-        }
-    }
-});
