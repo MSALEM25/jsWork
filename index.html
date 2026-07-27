@@ -13,11 +13,20 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="container">
 
-<div class="container mt-4">
-  <h1 class="text-center mb-4">Batman Movies</h1>
+    <div class="row">
+      <div class="col-10">
+      
+      <input type="search" id="search-field"value="" class="w-100 movieSearch" placeholder="Search for movies...">
+    </div>
+  </div>
+<div class=" mt-4">
+  <h1 class="text-center mb-4 defaultSearch">Batman Movies</h1>
+  <h1 class="text-center mb-4 searchingMovies">Searching Movies</h1>
 
-  <div id="movie-container" class="row g-3"></div>
+  <div class="movie-container row g-3"></div>
+</div>
 </div>
 
 
